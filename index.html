@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+<title>YC Store | Boutique Premium</title>
+<meta name="description" content="YC Store - Boutique premium en Algérie. Achetez des produits de qualité en ligne. Meilleurs prix en DZD.">
+<meta name="keywords" content="YC STORE, produits, shopping en ligne, Algérie">
+<meta name="author" content="YC STORE">
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+background: #f4f6f9;
+overflow-x: hidden;
+}
+
+/* خلفية عادية مع إضاءة ناعمة تتجه نحو الأسفل */
+.hero-section {
+background: #1a2a3a;
+position: relative;
+color: white;
+padding: 2rem 1.5rem 4rem 1.5rem;
+border-radius: 0 0 2rem 2rem;
+overflow: hidden;
+}
+
+/* تأثير الإضاءة الناعمة المتجهة نحو زر Nos Produits */
+.hero-section::before {
+content: '';
+position: absolute;
+top: 60%;
+left: 50%;
+transform: translate(-50%, -50%);
+width: 350px;
+height: 350px;
+background: radial-gradient(circle, rgba(255,152,0,0.3) 0%, rgba(255,152,0,0) 70%);
+border-radius: 50%;
+pointer-events: none;
+z-index: 0;
+}
+
+/* تأثير إضاءة إضافية */
+.hero-section::after {
+content: '';
+position: absolute;
+top: 70%;
+left: 50%;
+transform: translate(-50%, -50%);
+width: 500px;
+height: 500px;
+background: radial-gradient(circle, rgba(255,200,100,0.15) 0%, rgba(255,152,0,0) 80%);
+border-radius: 50%;
+pointer-events: none;
+z-index: 0;
+}
+
+.navbar, .welcome-box, .hero-btn {
+position: relative;
+z-index: 2;
+}
+
+.navbar {
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 1rem;
+padding: 0.5rem 0 1.5rem 0;
+position: relative;
+}
+
+.logo {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+.logo img {
+width: 55px;
+height: 55px;
+border-radius: 50%;
+object-fit: cover;
+box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.logo h1 { font-size: 1.8rem; }
+.logo h1 span { color: #ffb74d; }
+
+.menu-icon {
+display: none;
+font-size: 1.8rem;
+background: rgba(255,255,255,0.2);
+backdrop-filter: blur(8px);
+padding: 0.5rem 1rem;
+border-radius: 40px;
+cursor: pointer;
+transition: 0.3s;
+}
+.menu-icon:hover {
+background: #ff9800;
+}
+
+.nav-links {
+display: flex;
+gap: 1rem;
+flex-wrap: wrap;
+align-items: center;
+position: relative;
+}
+
+.nav-links button {
+background: rgba(255,255,255,0.15);
+backdrop-filter: blur(4px);
+border: none;
+padding: 0.6rem 1.2rem;
+border-radius: 40px;
+color: white;
+font-weight: bold;
+cursor: pointer;
+transition: 0.2s;
+font-size: 1rem;
+}
+.nav-links button:hover {
+background: #ff9800;
+transform: translateY(-2px);
+}
+
+.language-dropdown {
+position: relative;
+display: inline-block;
+}
+.lang-main-btn {
+background: rgba(0,0,0,0.6) !important;
+padding: 0.6rem 1.2rem !important;
+cursor: pointer;
+}
+.lang-dropdown-content {
+display: none;
+position: absolute;
+top: 100%;
+right: 0;
+background: white;
+min-width: 130px;
+border-radius: 16px;
+box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+z-index: 100;
+overflow: hidden;
+}
+.lang-dropdown-content.show {
+display: block;
+}
+.lang-dropdown-content button {
+background: white !important;
+color: #333 !important;
+text-align: center;
+width: 100%;
+padding: 12px 15px !important;
+border-radius: 0 !important;
+font-size: 0.9rem !important;
+border: none;
+cursor: pointer;
+}
+.lang-dropdown-content button:hover {
+background: #ff9800 !important;
+color: white !important;
+}
+
+.admin-login-btn {
+background: #ff9800 !important;
+color: #1e1e2f !important;
+}
+
+.welcome-box {
+text-align: center;
+margin: 2rem 0 1rem;
+}
+.welcome-box h2 { font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; }
+.welcome-box p { font-size: 1rem; margin-top: 0.5rem; opacity: 0.9; }
+
+.hero-btn {
+background: linear-gradient(135deg, #ff9800, #f57c00);
+border: none;
+padding: 12px 32px;
+border-radius: 50px;
+color: white;
+font-weight: bold;
+font-size: 1.1rem;
+cursor: pointer;
+transition: 0.3s;
+margin-top: 20px;
+box-shadow: 0 0 20px rgba(255,152,0,0.6);
+}
+.hero-btn:hover {
+transform: translateY(-3px);
+box-shadow: 0 8px 25px rgba(255,152,0,0.8);
+}
+
+.admin-dashboard {
+background: white;
+margin: 2rem 1.5rem;
+padding: 1.5rem;
+border-radius: 28px;
+box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+display: none;
+}
+.admin-dashboard.show { display: block; }
+
+.admin-tabs {
+display: flex;
+gap: 0.8rem;
+border-bottom: 2px solid #eee;
+margin-bottom: 1.5rem;
+flex-wrap: wrap;
+}
+.tab-btn {
+background: none;
+border: none;
+padding: 0.6rem 1.2rem;
+font-weight: bold;
+font-size: 0.9rem;
+cursor: pointer;
+border-radius: 30px;
+transition: 0.2s;
+}
+.tab-btn.active { background: #ff9800; color: white; }
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+
+.form-row {
+display: flex;
+flex-wrap: wrap;
+gap: 1rem;
+margin-bottom: 1.2rem;
+}
+.form-group {
+flex: 1;
+min-width: 180px;
+}
+.form-group label {
+font-weight: 600;
+display: block;
+margin-bottom: 6px;
+color: #333;
+}
+.form-group input, .form-group select {
+width: 100%;
+padding: 12px;
+border-radius: 14px;
+border: 1px solid #ddd;
+font-size: 0.9rem;
+transition: 0.2s;
+}
+.form-group input:focus, .form-group select:focus {
+outline: none;
+border-color: #ff9800;
+box-shadow: 0 0 0 3px rgba(255,152,0,0.1);
+}
+
+.image-upload-area {
+margin-top: 10px;
+}
+.image-preview {
+width: 100%;
+height: 100px;
+background: #f0f2f5;
+border-radius: 16px;
+margin-top: 10px;
+display: flex;
+align-items: center;
+justify-content: center;
+overflow: hidden;
+border: 2px dashed #ddd;
+}
+.image-preview img {
+max-width: 100%;
+max-height: 100%;
+object-fit: contain;
+}
+.upload-btn {
+background: #28a745;
+color: white;
+border: none;
+padding: 8px 16px;
+border-radius: 40px;
+cursor: pointer;
+font-size: 0.8rem;
+margin-top: 8px;
+}
+.upload-btn:hover {
+background: #218838;
+}
+
+button {
+background: #ff9800;
+border: none;
+padding: 12px 24px;
+border-radius: 40px;
+font-weight: bold;
+cursor: pointer;
+transition: 0.2s;
+font-size: 0.9rem;
+}
+button:hover {
+transform: translateY(-2px);
+box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.products-section {
+padding: 2rem 1.5rem;
+background: #f8f9fc;
+display: none;
+}
+.products-section.show {
+display: block;
+}
+.section-title {
+font-size: 1.8rem;
+margin-bottom: 1.5rem;
+text-align: center;
+font-weight: 700;
+color: #1e1e2f;
+}
+.product-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+gap: 1.5rem;
+}
+.product-card {
+background: white;
+border-radius: 24px;
+overflow: hidden;
+box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+transition: 0.3s;
+}
+.product-card:hover { transform: translateY(-6px); box-shadow: 0 12px 28px rgba(0,0,0,0.12); }
+.product-img {
+height: 210px;
+background: #f0f2f5;
+display: flex;
+align-items: center;
+justify-content: center;
+overflow: hidden;
+}
+.product-img img { width: 100%; height: 100%; object-fit: cover; transition: 0.3s; }
+.product-card:hover .product-img img { transform: scale(1.05); }
+.product-info { padding: 1.2rem; }
+.product-name { font-size: 1.2rem; font-weight: bold; margin-bottom: 0.5rem; }
+.product-price { font-size: 1.5rem; font-weight: bold; color: #ff9800; margin: 8px 0; }
+.sizes-badge { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.size-tag { background: #f0f0f0; padding: 5px 12px; border-radius: 40px; font-size: 0.7rem; font-weight: 500; }
+.stock-status { display: inline-block; padding: 4px 12px; border-radius: 40px; font-size: 0.7rem; margin: 8px 0; font-weight: 500; }
+.in-stock { background: #d1e7dd; color: #0f5132; }
+.out-stock { background: #f8d7da; color: #842029; }
+.buy-btn { background: #28a745; color: white; width: 100%; margin-top: 10px; padding: 12px; border-radius: 40px; border: none; cursor: pointer; font-weight: bold; transition: 0.2s; }
+.buy-btn:hover { background: #218838; transform: translateY(-2px); }
+.buy-btn:disabled { background: #aaa; cursor: not-allowed; transform: none; }
+
+.contact-section {
+background: white;
+padding: 2rem 1.5rem;
+border-radius: 30px;
+margin: 1rem 1.5rem 2rem;
+text-align: center;
+}
+.contact-grid {
+display: flex;
+justify-content: center;
+gap: 1.5rem;
+flex-wrap: wrap;
+margin-top: 1.5rem;
+}
+.contact-card {
+background: #f8f9fc;
+padding: 1.2rem;
+border-radius: 24px;
+min-width: 160px;
+transition: 0.2s;
+}
+.contact-card:hover { transform: translateY(-4px); box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
+.contact-card h3 { color: #ff9800; margin-bottom: 8px; }
+
+footer {
+text-align: center;
+padding: 1.5rem;
+background: #1e1e2f;
+color: white;
+margin-top: 2rem;
+font-size: 0.8rem;
+}
+
+.modal {
+display: none;
+position: fixed;
+top: 0; left: 0;
+width: 100%; height: 100%;
+background: rgba(0,0,0,0.8);
+backdrop-filter: blur(4px);
+justify-content: center;
+align-items: center;
+z-index: 2000;
+}
+.modal-content {
+background: white;
+padding: 1.8rem;
+border-radius: 32px;
+width: 90%;
+max-width: 450px;
+box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+.modal-content input, .modal-content select {
+width: 100%;
+padding: 12px;
+margin: 8px 0;
+border-radius: 30px;
+border: 1px solid #ddd;
+font-size: 0.9rem;
+}
+.empty-message { text-align: center; padding: 3rem; color: #6c757d; }
+
+@media (max-width: 768px) {
+body { font-size: 14px; }
+.navbar { flex-direction: row; justify-content: space-between; flex-wrap: nowrap; }
+.menu-icon { display: block; }
+.nav-links {
+display: none;
+position: absolute;
+top: 100%;
+right: 0;
+left: 0;
+background: rgba(0,0,0,0.95);
+backdrop-filter: blur(12px);
+flex-direction: column;
+width: 100%;
+padding: 1rem;
+border-radius: 20px;
+margin-top: 0.5rem;
+z-index: 100;
+gap: 0.5rem;
+}
+.nav-links.show { display: flex; }
+.nav-links button { width: 100%; text-align: center; padding: 12px; font-size: 1rem; }
+.language-dropdown { width: 100%; }
+.lang-dropdown-content {
+position: static;
+width: 100%;
+margin-top: 0.5rem;
+box-shadow: none;
+background: rgba(255,255,255,0.1);
+}
+.lang-dropdown-content button {
+background: rgba(255,255,255,0.15) !important;
+color: white !important;
+}
+.product-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+.product-img { height: 200px; }
+.welcome-box h2 { font-size: 1.4rem; }
+.section-title { font-size: 1.5rem; }
+.admin-dashboard { margin: 1rem; padding: 1.2rem; }
+.form-row { flex-direction: column; }
+.contact-section { margin: 1rem; }
+.contact-grid { flex-direction: column; gap: 1rem; }
+.hero-btn { padding: 10px 24px; font-size: 1rem; }
+}
+
+@media (max-width: 480px) {
+.logo h1 { font-size: 1.3rem; }
+.logo img { width: 45px; height: 45px; }
+.welcome-box h2 { font-size: 1.2rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero-section">
+<div class="navbar">
+<div class="logo">
+<!-- صورة لوغو عادية باسم YC -->
+<svg width="55" height="55" viewBox="0 0 100 100" style="border-radius: 50%; background: #ff9800;">
+<text x="50" y="68" font-size="45" text-anchor="middle" fill="white" font-weight="bold">YC</text>
+</svg>
+<h1>YC <span>STORE</span></h1>
+</div>
+<div class="menu-icon" onclick="toggleMobileMenu(event)">☰</div>
+<div class="nav-links" id="navLinks">
+<button id="homeBtn">🏠 Accueil</button>
+<button id="contactNavBtn">📞 Contact</button>
+<div class="language-dropdown" id="languageDropdown">
+<button class="lang-main-btn" id="langMainBtn">🌐 Langue</button>
+<div class="lang-dropdown-content" id="langDropdownContent">
+<button onclick="setLanguage('en')">🇬🇧 English</button>
+<button onclick="setLanguage('fr')">🇫🇷 Français</button>
+<button onclick="setLanguage('ar')">🇸🇦 العربية</button>
+</div>
+</div>
+</div>
+</div>
+<div class="welcome-box">
+<h2 id="welcomeTitle">Bienvenue chez YC STORE</h2>
+<p id="welcomeSub">Les meilleurs produits que vous recherchez sont ici</p>
+<p id="welcomeDesc" style="margin-top: 12px;">🔥 Découvrez la dernière collection 🔥</p>
+<button class="hero-btn" onclick="showProductsPage()">🛒 Nos Produits</button>
+</div>
+</div>
+
+<div id="adminDashboard" class="admin-dashboard">
+<div class="admin-tabs">
+<button class="tab-btn active" data-tab="productsTab" id="tabProducts">➕ Gérer les Produits</button>
+<button class="tab-btn" data-tab="ordersTab" id="tabOrders">📦 Commandes</button>
+<button class="tab-btn" data-tab="adminsTab" id="tabAdmins">👥 Admins</button>
+</div>
+<div id="productsTab" class="tab-pane active">
+<h3 id="addProductTitle">Ajouter un Nouveau Produit</h3>
+<div class="form-row">
+<div class="form-group"><label id="labelName">Nom du Modèle</label><input type="text" id="prodName" placeholder="e.g. YC Racer Pro"></div>
+<div class="form-group"><label id="labelPrice">Prix (DZD)</label><input type="number" id="prodPrice" placeholder="8500"></div>
+<div class="form-group"><label id="labelSizes">Tailles (ex: 39,40,41)</label><input type="text" id="prodSizes" placeholder="39,40,41,42"></div>
+<div class="form-group">
+<label id="labelImage">Image du Produit</label>
+<div class="image-upload-area">
+<input type="file" id="prodImageFile" accept="image/*" style="display:none;">
+<button type="button" class="upload-btn" onclick="document.getElementById('prodImageFile').click()">📸 Choisir une image</button>
+<div class="image-preview" id="imagePreview"></div>
+<input type="hidden" id="prodImage" placeholder="https://...">
+</div>
+</div>
+<div class="form-group"><label id="labelStock">Stock</label><select id="prodStock"><option value="in">✅ En Stock</option><option value="out">❌ Rupture</option></select></div>
+</div>
+<button id="addProductBtn">+ Ajouter</button>
+<hr style="margin: 20px 0;">
+<h3 id="existingTitle">Produits Existants</h3>
+<div id="adminProductsList" style="max-height: 300px; overflow-y: auto;"></div>
+</div>
+<div id="ordersTab" class="tab-pane">
+<h3 id="ordersTitle">Commandes Clients</h3>
+<div id="ordersList"></div>
+</div>
+<div id="adminsTab" class="tab-pane">
+<h3 id="addAdminTitle">Ajouter un Admin</h3>
+<div class="form-row">
+<div class="form-group"><label id="labelAdminPass">Mot de passe Admin</label><input type="text" id="newAdminPass" placeholder="new admin secret"></div>
+<div class="form-group"><label> </label><button id="addAdminBtn">+ Ajouter</button></div>
+</div>
+<h4 id="currentAdminsTitle">Admins Actuels</h4>
+<div id="adminsList"></div>
+</div>
+</div>
+
+<div id="productsPage" class="products-section">
+<div class="section-title" id="collectionTitle">Nos Produits</div>
+<div id="customerProductGrid" class="product-grid"></div>
+</div>
+
+<div id="contactPage" style="display: none;">
+<div class="contact-section">
+<h2 id="contactTitle">📞 Contacter YC STORE</h2>
+<div class="contact-grid">
+<div class="contact-card"><h3>📧 Email</h3><p>yacineboubnia771@gmail.com</p></div>
+<div class="contact-card"><h3 id="contactLocation">📍 Localisation</h3><p>Algiers, Algeria</p></div>
+<div class="contact-card"><h3 id="contactHours">⏰ Horaires</h3><p>24h/24</p></div>
+</div>
+</div>
+</div>
+
+<footer>
+<p id="footerText">© 2025 YC STORE — Produits Premium | Achetez en toute sécurité</p>
+</footer>
+
+<div id="buyModal" class="modal">
+<div class="modal-content">
+<h3 id="orderTitle">🛒 Finaliser la Commande</h3>
+<div id="modalProductInfo"></div>
+<input type="text" id="buyerFullName" placeholder="Nom complet">
+<input type="tel" id="buyerPhone" placeholder="Numéro de téléphone">
+<input type="text" id="buyerAddress" placeholder="Adresse de livraison">
+<select id="sizeSelect"><option value="">Sélectionnez la taille</option></select>
+<button id="confirmOrderBtn">✅ Confirmer</button>
+<button id="closeModalBtn" style="background:#aaa; margin-top:8px;">Annuler</button>
+</div>
+</div>
+
+<script>
+let uploadedImageData = null;
+
+document.getElementById('prodImageFile').addEventListener('change', function(e) {
+const file = e.target.files[0];
+if (file) {
+const reader = new FileReader();
+reader.onload = function(event) {
+uploadedImageData = event.target.result;
+const preview = document.getElementById('imagePreview');
+preview.innerHTML = `<img src="${uploadedImageData}" style="max-width:100%; max-height:100%; object-fit:contain;">`;
+document.getElementById('prodImage').value = uploadedImageData;
+};
+reader.readAsDataURL(file);
+}
+});
+
+function toggleMobileMenu(event) {
+event.stopPropagation();
+const navLinks = document.getElementById('navLinks');
+navLinks.classList.toggle('show');
+}
+
+document.addEventListener('click', function(event) {
+const navLinks = document.getElementById('navLinks');
+const menuIcon = document.querySelector('.menu-icon');
+if (navLinks.classList.contains('show') && !navLinks.contains(event.target) && !menuIcon.contains(event.target)) {
+navLinks.classList.remove('show');
+}
+});
+
+document.getElementById('navLinks').addEventListener('click', function(event) {
+event.stopPropagation();
+});
+
+function showHomePage() {
+document.getElementById('productsPage').classList.remove('show');
+document.getElementById('contactPage').style.display = 'none';
+document.getElementById('navLinks').classList.remove('show');
+}
+
+function showProductsPage() {
+document.getElementById('productsPage').classList.add('show');
+document.getElementById('contactPage').style.display = 'none';
+document.getElementById('navLinks').classList.remove('show');
+renderCustomerProducts();
+}
+
+function showContactPage() {
+document.getElementById('productsPage').classList.remove('show');
+document.getElementById('contactPage').style.display = 'block';
+document.getElementById('navLinks').classList.remove('show');
+}
+
+const translations = {
+en: { home: "🏠 Home", contact: "📞 Contact", welcomeTitle: "Welcome to YC STORE", welcomeSub: "The best products you are looking for are here", welcomeDesc: "🔥 Discover the latest collection 🔥", tabProducts: "➕ Manage Products", tabOrders: "📦 Orders", tabAdmins: "👥 Admins", addProductTitle: "Add New Product", labelName: "Model Name", labelPrice: "Price (DZD)", labelSizes: "Sizes (ex: 39,40,41)", labelImage: "Product Image", labelStock: "Stock", addProductBtn: "+ Add Product", existingTitle: "Existing Products", ordersTitle: "Customer Orders", addAdminTitle: "Add New Admin", labelAdminPass: "Admin Password", currentAdminsTitle: "Current Admins", collectionTitle: "Nos Produits", contactTitle: "📞 Contact YC STORE", contactPhone: "📱 Phone", contactLocation: "📍 Location", contactHours: "⏰ Hours", footerText: "© 2025 YC STORE — Premium Products | Secure Shopping", orderTitle: "🛒 Complete Order", buyNow: "🛒 Buy Now", inStock: "✅ In Stock", outStock: "❌ Out of Stock", noProducts: "✨ No products yet. Admin will add them soon ✨", noOrders: "No orders yet.", noAdmins: "No admins yet.", fillFields: "Please fill all fields", orderPlaced: "✅ Order placed! We'll contact you soon.", enterName: "Enter product name", validPrice: "Valid price needed", productAdded: "Product added!", deleteConfirm: "Delete this product?", removeAdminConfirm: "Remove admin", alreadyExists: "Already exists", invalidPassword: "Invalid password", welcomeAdmin: "Welcome Admin!" },
+fr: { home: "🏠 Accueil", contact: "📞 Contact", welcomeTitle: "Bienvenue chez YC STORE", welcomeSub: "Les meilleurs produits que vous recherchez sont ici", welcomeDesc: "🔥 Découvrez la dernière collection 🔥", tabProducts: "➕ Gérer les Produits", tabOrders: "📦 Commandes", tabAdmins: "👥 Admins", addProductTitle: "Ajouter un Produit", labelName: "Nom du Modèle", labelPrice: "Prix (DZD)", labelSizes: "Tailles (ex: 39,40,41)", labelImage: "Image du produit", labelStock: "Stock", addProductBtn: "+ Ajouter", existingTitle: "Produits Existants", ordersTitle: "Commandes Clients", addAdminTitle: "Ajouter un Admin", labelAdminPass: "Mot de passe Admin", currentAdminsTitle: "Admins Actuels", collectionTitle: "Nos Produits", contactTitle: "📞 Contacter YC STORE", contactPhone: "📱 Téléphone", contactLocation: "📍 Localisation", contactHours: "⏰ Horaires", footerText: "© 2025 YC STORE — Produits Premium | Achat Sécurisé", orderTitle: "🛒 Finaliser la Commande", buyNow: "🛒 Acheter", inStock: "✅ En Stock", outStock: "❌ Rupture", noProducts: "✨ Aucun produit pour le moment. ✨", noOrders: "Aucune commande.", noAdmins: "Aucun administrateur.", fillFields: "Veuillez remplir tous les champs", orderPlaced: "✅ Commande passée !", enterName: "Entrez le nom du produit", validPrice: "Prix valide requis", productAdded: "Produit ajouté !", deleteConfirm: "Supprimer ce produit ?", removeAdminConfirm: "Supprimer l'admin", alreadyExists: "Existe déjà", invalidPassword: "Mot de passe invalide", welcomeAdmin: "Bienvenue Admin !" },
+ar: { home: "🏠 الرئيسية", contact: "📞 اتصل بنا", welcomeTitle: "مرحباً بكم في YC STORE", welcomeSub: "أفضل المنتجات التي تبحث عنها موجودة هنا", welcomeDesc: "🔥 اكتشف أحدث المجموعات 🔥", tabProducts: "➕ إدارة المنتجات", tabOrders: "📦 الطلبات", tabAdmins: "👥 المشرفون", addProductTitle: "إضافة منتج جديد", labelName: "اسم الموديل", labelPrice: "السعر (دج)", labelSizes: "المقاسات (مثال: 39,40,41)", labelImage: "صورة المنتج", labelStock: "المخزون", addProductBtn: "+ إضافة منتج", existingTitle: "المنتجات الموجودة", ordersTitle: "طلبات العملاء", addAdminTitle: "إضافة مشرف جديد", labelAdminPass: "كلمة مرور المشرف", currentAdminsTitle: "المشرفون الحاليون", collectionTitle: "Nos Produits", contactTitle: "📞 اتصل بـ YC STORE", contactPhone: "📱 الهاتف", contactLocation: "📍 الموقع", contactHours: "⏰ ساعات العمل", footerText: "© 2025 YC STORE — منتجات فاخرة | تسوق آمن", orderTitle: "🛒 إتمام الطلب", buyNow: "🛒 شراء الآن", inStock: "✅ متوفر", outStock: "❌ نفدت الكمية", noProducts: "✨ لا توجد منتجات حالياً ✨", noOrders: "لا توجد طلبات", noAdmins: "لا يوجد مشرفون", fillFields: "الرجاء ملء جميع الحقول", orderPlaced: "✅ تم تقديم الطلب!", enterName: "الرجاء إدخال اسم المنتج", validPrice: "الرجاء إدخال سعر صحيح", productAdded: "تم إضافة المنتج!", deleteConfirm: "هل تريد حذف هذا المنتج؟", removeAdminConfirm: "حذف المشرف", alreadyExists: "كلمة المرور موجودة مسبقاً", invalidPassword: "كلمة مرور خاطئة", welcomeAdmin: "مرحباً بك في لوحة التحكم!" }
+};
+
+let currentLang = 'fr';
+
+function setLanguage(lang) {
+currentLang = lang;
+const t = translations[lang];
+document.getElementById('homeBtn').innerHTML = t.home;
+document.getElementById('contactNavBtn').innerHTML = t.contact;
+document.getElementById('welcomeTitle').innerHTML = t.welcomeTitle;
+document.getElementById('welcomeSub').innerHTML = t.welcomeSub;
+document.getElementById('welcomeDesc').innerHTML = t.welcomeDesc;
+if(document.getElementById('tabProducts')) document.getElementById('tabProducts').innerHTML = t.tabProducts;
+if(document.getElementById('tabOrders')) document.getElementById('tabOrders').innerHTML = t.tabOrders;
+if(document.getElementById('tabAdmins')) document.getElementById('tabAdmins').innerHTML = t.tabAdmins;
+if(document.getElementById('addProductTitle')) document.getElementById('addProductTitle').innerHTML = t.addProductTitle;
+if(document.getElementById('labelName')) document.getElementById('labelName').innerHTML = t.labelName;
+if(document.getElementById('labelPrice')) document.getElementById('labelPrice').innerHTML = t.labelPrice;
+if(document.getElementById('labelSizes')) document.getElementById('labelSizes').innerHTML = t.labelSizes;
+if(document.getElementById('labelImage')) document.getElementById('labelImage').innerHTML = t.labelImage;
+if(document.getElementById('labelStock')) document.getElementById('labelStock').innerHTML = t.labelStock;
+if(document.getElementById('addProductBtn')) document.getElementById('addProductBtn').innerHTML = t.addProductBtn;
+if(document.getElementById('existingTitle')) document.getElementById('existingTitle').innerHTML = t.existingTitle;
+if(document.getElementById('ordersTitle')) document.getElementById('ordersTitle').innerHTML = t.ordersTitle;
+if(document.getElementById('addAdminTitle')) document.getElementById('addAdminTitle').innerHTML = t.addAdminTitle;
+if(document.getElementById('labelAdminPass')) document.getElementById('labelAdminPass').innerHTML = t.labelAdminPass;
+if(document.getElementById('currentAdminsTitle')) document.getElementById('currentAdminsTitle').innerHTML = t.currentAdminsTitle;
+if(document.getElementById('collectionTitle')) document.getElementById('collectionTitle').innerHTML = t.collectionTitle;
+if(document.getElementById('contactTitle')) document.getElementById('contactTitle').innerHTML = t.contactTitle;
+if(document.getElementById('contactPhone')) document.getElementById('contactPhone').innerHTML = t.contactPhone;
+if(document.getElementById('contactLocation')) document.getElementById('contactLocation').innerHTML = t.contactLocation;
+if(document.getElementById('contactHours')) document.getElementById('contactHours').innerHTML = t.contactHours;
+if(document.getElementById('footerText')) document.getElementById('footerText').innerHTML = t.footerText;
+if(document.getElementById('orderTitle')) document.getElementById('orderTitle').innerHTML = t.orderTitle;
+document.body.style.direction = lang === 'ar' ? 'rtl' : 'ltr';
+closeLanguageMenu();
+renderCustomerProducts();
+}
+
+function toggleLanguageMenu(e) {
+e.stopPropagation();
+document.getElementById('langDropdownContent').classList.toggle('show');
+}
+function closeLanguageMenu() {
+document.getElementById('langDropdownContent').classList.remove('show');
+}
+document.getElementById('langMainBtn').addEventListener('click', toggleLanguageMenu);
+document.addEventListener('click', function(e) {
+if(!document.getElementById('languageDropdown').contains(e.target)) closeLanguageMenu();
+});
+
+const SECRET_KEY = "YCADMIN2025";
+let products = [], orders = [], admins = ["YC2025"], currentAdmin = null, selectedProductForBuy = null;
+function saveProducts() { localStorage.setItem('yc_products', JSON.stringify(products)); }
+function saveOrders() { localStorage.setItem('yc_orders', JSON.stringify(orders)); }
+function saveAdmins() { localStorage.setItem('yc_admins', JSON.stringify(admins)); }
+
+function checkSecretAndShowAdminButton() {
+if(new URLSearchParams(window.location.search).get('secret') === SECRET_KEY) {
+let btn = document.createElement('button');
+btn.id = 'adminLoginBtn'; btn.className = 'admin-login-btn'; btn.textContent = '🔐 Admin';
+btn.onclick = showAdminLogin;
+document.getElementById('navLinks').appendChild(btn);
+}
+}
+
+function showAdminLogin() {
+let pwd = prompt(currentLang === 'ar' ? "🔐 كلمة المرور:" : (currentLang === 'fr' ? "🔐 Mot de passe:" : "🔐 Password:"));
+if(pwd && admins.includes(pwd)) { currentAdmin = pwd; document.getElementById('adminDashboard').classList.add('show'); renderAdminProducts(); renderOrdersList(); renderAdminsList(); alert(translations[currentLang].welcomeAdmin); }
+else if(pwd) alert(translations[currentLang].invalidPassword);
+}
+
+function loadData() {
+let sp = localStorage.getItem('yc_products'); products = sp ? JSON.parse(sp) : [];
+let so = localStorage.getItem('yc_orders'); orders = so ? JSON.parse(so) : [];
+let sa = localStorage.getItem('yc_admins'); admins = sa ? JSON.parse(sa) : ["YC2025"];
+if(!admins.includes("YC2025")) admins.push("YC2025"); saveAdmins();
+renderCustomerProducts();
+if(currentAdmin) { renderAdminProducts(); renderOrdersList(); renderAdminsList(); }
+}
+
+function renderCustomerProducts() {
+let c = document.getElementById('customerProductGrid');
+if(!c) return;
+if(products.length === 0) { c.innerHTML = `<div class="empty-message">${translations[currentLang].noProducts}</div>`; return; }
+c.innerHTML = products.map(p => `<div class="product-card"><div class="product-img">${p.imageUrl ? `<img src="${p.imageUrl}" onerror="this.src='https://via.placeholder.com/300?text=YC'">` : '<div style="font-size:40px;">🛍️</div>'}</div><div class="product-info"><div class="product-name">${escapeHtml(p.name)}</div><div class="product-price">${Number(p.price).toLocaleString()} DZD</div><div class="sizes-badge">${p.sizesArray.map(s=>`<span class="size-tag">${s}</span>`).join('')}</div><div class="stock-status ${p.stockStatus==='in'?'in-stock':'out-stock'}">${p.stockStatus==='in'?translations[currentLang].inStock:translations[currentLang].outStock}</div><button class="buy-btn" data-id="${p.id}" ${p.stockStatus!=='in'?'disabled':''}>${translations[currentLang].buyNow}</button></div></div>`).join('');
+document.querySelectorAll('.buy-btn').forEach(btn=>btn.addEventListener('click',e=>{let id=parseInt(btn.dataset.id),p=products.find(p=>p.id===id);if(p&&p.stockStatus==='in')openBuyModal(p);else alert(translations[currentLang].outStock);}));
+}
+
+function openBuyModal(p){ selectedProductForBuy=p; document.getElementById('modalProductInfo').innerHTML=`<strong>${p.name}</strong> — ${p.price.toLocaleString()} DZD`; let s=document.getElementById('sizeSelect'); s.innerHTML='<option value="">Select size</option>'; p.sizesArray.forEach(sz=>{s.innerHTML+=`<option value="${sz}">Size ${sz}</option>`;}); document.getElementById('buyModal').style.display='flex'; }
+function closeBuyModal(){ document.getElementById('buyModal').style.display='none'; selectedProductForBuy=null; }
+function confirmOrder(){ if(!selectedProductForBuy) return; let n=document.getElementById('buyerFullName').value.trim(),p=document.getElementById('buyerPhone').value.trim(),a=document.getElementById('buyerAddress').value.trim(),s=document.getElementById('sizeSelect').value; if(!n||!p||!a||!s){ alert(translations[currentLang].fillFields); return; } orders.unshift({productName:selectedProductForBuy.name,size:s,price:selectedProductForBuy.price,customerName:n,phone:p,address:a,date:new Date().toLocaleString()}); saveOrders(); alert(translations[currentLang].orderPlaced); closeBuyModal(); if(currentAdmin) renderOrdersList(); }
+
+function addProductFromAdmin(){
+if(!currentAdmin) return;
+let n=document.getElementById('prodName').value.trim();
+let pr=parseFloat(document.getElementById('prodPrice').value);
+let sr=document.getElementById('prodSizes').value.trim();
+let img = document.getElementById('prodImage').value.trim();
+let st=document.getElementById('prodStock').value;
+if(!n){ alert(translations[currentLang].enterName); return; }
+if(isNaN(pr)||pr<=0){ alert(translations[currentLang].validPrice); return; }
+let sa=sr?sr.split(',').map(s=>s.trim()).filter(s=>s):[];
+products.push({id:Date.now(),name:n,price:pr,sizesArray:sa,imageUrl:img,stockStatus:st});
+saveProducts();
+renderCustomerProducts();
+renderAdminProducts();
+document.getElementById('prodName').value='';
+document.getElementById('prodPrice').value='';
+document.getElementById('prodSizes').value='';
+document.getElementById('prodImage').value='';
+document.getElementById('prodImageFile').value='';
+document.getElementById('imagePreview').innerHTML = '';
+uploadedImageData = null;
+alert(translations[currentLang].productAdded);
+}
+
+function renderAdminProducts(){
+let c=document.getElementById('adminProductsList');
+if(!c) return;
+if(products.length===0){c.innerHTML='<p>No products.</p>';return;}
+c.innerHTML=products.map(p=>`<div style="border:1px solid #ddd; border-radius:20px; padding:12px; margin-bottom:10px;"><strong>${escapeHtml(p.name)}</strong> - ${p.price.toLocaleString()} DZD | Sizes: ${p.sizesArray.join(', ')} | ${p.stockStatus==='in'?'In Stock':'Out'}<div style="margin-top:8px;"><button class="toggle-stock" data-id="${p.id}">🔄 Toggle Stock</button><button class="delete-prod" data-id="${p.id}" style="background:#dc3545; color:white;">🗑 Delete</button></div></div>`).join('');
+document.querySelectorAll('.toggle-stock').forEach(b=>b.addEventListener('click',e=>{let id=parseInt(b.dataset.id);toggleStock(id);}));
+document.querySelectorAll('.delete-prod').forEach(b=>b.addEventListener('click',e=>{let id=parseInt(b.dataset.id);deleteProductById(id);}));
+}
+function toggleStock(id){ let p=products.find(p=>p.id===id); if(p){ p.stockStatus=p.stockStatus==='in'?'out':'in'; saveProducts(); renderCustomerProducts(); if(currentAdmin) renderAdminProducts(); } }
+function deleteProductById(id){ if(confirm(translations[currentLang].deleteConfirm)){ products=products.filter(p=>p.id!==id); saveProducts(); renderCustomerProducts(); if(currentAdmin) renderAdminProducts(); } }
+function renderOrdersList(){ let c=document.getElementById('ordersList'); if(!c) return; if(orders.length===0){c.innerHTML=`<p>${translations[currentLang].noOrders}</p>`;return;} c.innerHTML=orders.map((o,i)=>`<div style="border-left:4px solid #ff9800; background:#fafafa; margin:10px 0; padding:12px; border-radius:16px;"><strong>${o.productName}</strong> | Size: ${o.size} | ${o.price.toLocaleString()} DZD<br>👤 ${o.customerName} | 📞 ${o.phone}<br>📍 ${o.address}<br>📅 ${o.date}<br><button class="del-order" data-index="${i}" style="background:#dc3545; color:white; margin-top:6px;">Delete Order</button></div>`).join('');
+document.querySelectorAll('.del-order').forEach(b=>b.addEventListener('click',e=>{let idx=parseInt(b.dataset.index); orders.splice(idx,1); saveOrders(); renderOrdersList();}));
+}
+function renderAdminsList(){ let c=document.getElementById('adminsList'); if(!c) return; if(admins.length===0){c.innerHTML=`<p>${translations[currentLang].noAdmins}</p>`;return;} c.innerHTML=admins.map((a,idx)=>`<div style="display:flex; justify-content:space-between; background:#f4f4f4; margin:6px 0; padding:8px; border-radius:30px;"><span>🔑 ${a}</span> ${idx!==0?`<button class="remove-admin" data-pass="${a}" style="background:#dc3545; color:white; border:none; padding:4px 12px; border-radius:20px;">Remove</button>`:'<span style="color:#ff9800;">Master</span>'}</div>`).join('');
+document.querySelectorAll('.remove-admin').forEach(b=>b.addEventListener('click',e=>{let pass=b.dataset.pass; if(confirm(`${translations[currentLang].removeAdminConfirm} "${pass}"?`)){ admins=admins.filter(a=>a!==pass); saveAdmins(); if(currentAdmin&&!admins.includes(currentAdmin)) logoutAdmin(); renderAdminsList(); }}));
+}
+function addNewAdmin(){ let np=document.getElementById('newAdminPass').value.trim(); if(!np) return; if(admins.includes(np)){ alert(translations[currentLang].alreadyExists); return; } admins.push(np); saveAdmins(); renderAdminsList(); document.getElementById('newAdminPass').value=''; }
+function logoutAdmin(){ currentAdmin=null; document.getElementById('adminDashboard').classList.remove('show'); }
+function escapeHtml(s){ if(!s) return ''; return s.replace(/[&<>]/g,function(m){if(m==='&')return '&amp;';if(m==='<')return '&lt;';if(m==='>')return '&gt;';return m;}); }
+
+document.getElementById('homeBtn').onclick = showHomePage;
+document.getElementById('contactNavBtn').onclick = showContactPage;
+document.getElementById('addProductBtn').onclick = addProductFromAdmin;
+document.getElementById('addAdminBtn').onclick = addNewAdmin;
+document.getElementById('confirmOrderBtn').onclick = confirmOrder;
+document.getElementById('closeModalBtn').onclick = closeBuyModal;
+window.onclick = e => { if(e.target === document.getElementById('buyModal')) closeBuyModal(); };
+document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>{let tid=b.dataset.tab; document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active')); document.getElementById(tid).classList.add('active'); document.querySelectorAll('.tab-btn').forEach(btn=>btn.classList.remove('active')); b.classList.add('active');}));
+
+checkSecretAndShowAdminButton();
+loadData();
+showHomePage();
+setLanguage('fr');
+</script>
+</body>
